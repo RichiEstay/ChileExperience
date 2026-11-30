@@ -1,0 +1,30 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}
+Inicio | ChileExperience
+{% endblock %}
+
+{% block content %}
+
+<section class="container py-5 text-center">
+
+    <i class="bi bi-compass display-1 text-success"></i>
+
+    <h1 class="display-4 fw-bold mt-3">
+        Chile tiene mucho por descubrir
+    </h1>
+
+    <p class="lead text-secondary">
+        Encuentra tu próxima experiencia turística.
+    </p>
+
+    <a href="{% url 'catalogo' %}"
+       class="btn btn-verde btn-lg rounded-pill px-5">
+        Explorar experiencias
+        <i class="bi bi-arrow-right"></i>
+    </a>
+
+</section>
+
+{% endblock %}
