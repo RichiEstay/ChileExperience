@@ -133,3 +133,68 @@ body {
     height: 230px;
     object-fit: cover;
 }
+
+
+/* Encabezado del catalogo */
+
+.encabezado-catalogo {
+    background: linear-gradient(
+        120deg,
+        #173e34,
+        #245443,
+        #477d60
+    );
+}
+
+/* Formularios */
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #477d60;
+    box-shadow: 0 0 0 3px rgba(71, 125, 96, 0.15);
+}
+
+.input-group-text {
+    background-color: #e5eee8;
+    color: #173e34;
+}
+
+/* Switch personalizado */
+
+.form-check-input:checked {
+    background-color: #245443;
+    border-color: #245443;
+}
+
+/* Categorias de las tarjetas */
+
+.tarjeta-experiencia .badge {
+    font-weight: 500;
+}
+
+/* Animacion de entrada */
+
+.tarjeta-experiencia {
+    animation: aparecer 0.5s ease;
+}
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        translate: 0 15px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+}
+
