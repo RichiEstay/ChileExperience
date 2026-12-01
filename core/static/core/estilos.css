@@ -197,4 +197,27 @@ body {
     }
 
 }
+.encabezado-catalogo {
+    background: linear-gradient(
+        120deg,
+        #173e34,
+        #245443,
+        #477d60
+    );
+    color: white;
+    padding: 60px 0;
+}
 
+.encabezado-catalogo h1,
+.encabezado-catalogo p,
+.encabezado-catalogo span {
+    color: white;
+}
+
+.tarjeta-experiencia .card-img-top {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    background-color: #e5eee8;
+    border-radius: 16px 16px 0 0;
+}
