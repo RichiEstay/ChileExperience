@@ -175,10 +175,7 @@
             ]
         }
     }
-<<<<<<< Updated upstream
-]
-=======
-},
+,
 {
     "model": "core.categoria",
     "pk": 2,
@@ -349,4 +346,3 @@
     }
 }
 ]
->>>>>>> Stashed changes
