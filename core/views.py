@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from .models import Categoria, Experiencia
 from datetime import date, timedelta
+from .clima import obtener_clima, condicion_clima
 
 
 def home(request):
@@ -40,6 +41,26 @@ def catalogo(request):
         )
 
     experiencias = experiencias.order_by('fecha')
+
+    # RF06 - Pronostico meteorologico
+
+    for experiencia in experiencias:
+
+        experiencia.clima = None
+
+        if hoy <= experiencia.fecha <= limite:
+
+            clima = obtener_clima(
+                experiencia.latitud,
+                experiencia.longitud,
+                experiencia.fecha
+            )
+
+            if clima is not None:
+
+                clima['condicion'] = condicion_clima(clima['codigo'])
+
+                experiencia.clima = clima
 
     data = {
         'experiencias': experiencias,
