@@ -1,0 +1,21 @@
+{% extends "core/base.html" %}
+{% block content %}
+<h2>Mis reservas</h2>
+
+{% for reserva in reservas %}
+  <div style="border: 1px solid #ccc; padding: 12px; margin-bottom: 10px;">
+    <h4>{{ reserva.experiencia.nombre }}</h4>
+    <p>Fecha: {{ reserva.experiencia.fecha }} | Participantes: {{ reserva.cantidad_participantes }}</p>
+    <p>Costo total: ${{ reserva.costo_total }} | Estado: {{ reserva.get_estado_display }}</p>
+
+    {% if reserva.estado == "ACTIVA" %}
+      <form method="post" action="{% url 'cancelar_reserva' reserva.pk %}">
+        {% csrf_token %}
+        <button type="submit">Cancelar reserva</button>
+      </form>
+    {% endif %}
+  </div>
+{% empty %}
+  <p>Aún no tienes reservas registradas.</p>
+{% endfor %}
+{% endblock %}

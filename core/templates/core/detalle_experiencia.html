@@ -1,0 +1,39 @@
+{% extends "core/base.html" %}
+{% block content %}
+<h1>{{ experiencia.nombre }}</h1>
+
+{% if experiencia.imagen_url %}
+  <img src="{{ experiencia.imagen_url }}" alt="{{ experiencia.nombre }}" style="max-width: 500px;">
+{% endif %}
+
+<p>{{ experiencia.descripcion }}</p>
+<ul>
+  <li><strong>Ubicación:</strong> {{ experiencia.ubicacion }}</li>
+  <li><strong>Fecha:</strong> {{ experiencia.fecha }}</li>
+  <li><strong>Duración:</strong> {{ experiencia.duracion_horas }} hrs</li>
+  <li><strong>Precio por persona:</strong> ${{ experiencia.precio_por_persona }}</li>
+  <li><strong>Cupos disponibles:</strong> {{ experiencia.cupos_disponibles }}</li>
+</ul>
+
+{% if user.is_authenticated %}
+  {% if experiencia.esta_disponible_para_reservar %}
+    <h3>Reservar cupos</h3>
+    <form method="post" action="{% url 'crear_reserva' experiencia.pk %}">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-verde">Confirmar reserva</button>
+    </form>
+  {% else %}
+    <p>Esta experiencia no admite reservas actualmente (sin cupos o fecha pasada).</p>
+  {% endif %}
+{% else %}
+  <p><a href="{% url 'login' %}?next={{ request.path }}">Inicia sesión</a> para reservar esta experiencia.</p>
+{% endif %}
+{% endblock %}
