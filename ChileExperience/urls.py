@@ -1,10 +1,11 @@
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
-from django.urls import path
+from django.urls import include, path
 from django.views.generic.base import RedirectView
 from core import views
 
 urlpatterns = [
+    path("api/", include("core.api_urls")),
     path("", RedirectView.as_view(url="/home/", permanent=False)),
     path("admin/", admin.site.urls),
     path("home/", views.home, name="home"),
