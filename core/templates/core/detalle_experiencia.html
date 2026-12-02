@@ -1,39 +1,346 @@
+
 {% extends "core/base.html" %}
+
+{% block title %}
+{{ experiencia.nombre }} | ChileExperience
+{% endblock %}
+
 {% block content %}
-<h1>{{ experiencia.nombre }}</h1>
 
-{% if experiencia.imagen_url %}
-  <img src="{{ experiencia.imagen_url }}" alt="{{ experiencia.nombre }}" style="max-width: 500px;">
-{% endif %}
+<!-- Encabezado de la experiencia -->
 
-<p>{{ experiencia.descripcion }}</p>
-<ul>
-  <li><strong>Ubicación:</strong> {{ experiencia.ubicacion }}</li>
-  <li><strong>Fecha:</strong> {{ experiencia.fecha }}</li>
-  <li><strong>Duración:</strong> {{ experiencia.duracion_horas }} hrs</li>
-  <li><strong>Precio por persona:</strong> ${{ experiencia.precio_por_persona }}</li>
-  <li><strong>Cupos disponibles:</strong> {{ experiencia.cupos_disponibles }}</li>
-</ul>
+<section class="text-white py-5"
+         style="background: linear-gradient(120deg, #173e34, #245443, #477d60);">
 
-{% if user.is_authenticated %}
-  {% if experiencia.esta_disponible_para_reservar %}
-    <h3>Reservar cupos</h3>
-    <form method="post" action="{% url 'crear_reserva' experiencia.pk %}">
-      {% csrf_token %}
+    <div class="container">
 
-      {% if form.non_field_errors %}
-        <div class="alert alert-danger">
-          {{ form.non_field_errors }}
+        <a href="{% url 'catalogo' %}"
+           class="btn btn-outline-light btn-sm rounded-pill mb-4">
+
+            <i class="bi bi-arrow-left"></i>
+            Volver al catálogo
+
+        </a>
+
+        <p class="text-uppercase small mb-2">
+
+            <i class="bi bi-compass"></i>
+            Descubre Chile
+
+        </p>
+
+        <h1 class="display-5 fw-bold">
+            {{ experiencia.nombre }}
+        </h1>
+
+        <p class="lead mb-0">
+
+            <i class="bi bi-geo-alt-fill"></i>
+            {{ experiencia.ubicacion }}
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- Contenido principal -->
+
+<div class="container py-5">
+
+    <div class="row g-4">
+
+        <!-- Informacion de la experiencia -->
+
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+
+                {% if experiencia.imagen_url %}
+
+                    <img src="{{ experiencia.imagen_url }}"
+                         alt="{{ experiencia.nombre }}"
+                         class="card-img-top"
+                         style="width: 100%; height: 380px; object-fit: cover;">
+
+                {% endif %}
+
+                <div class="card-body p-4">
+
+                    <!-- Categorias -->
+
+                    <div class="mb-3">
+
+                        {% for cat in experiencia.categorias.all %}
+
+                            <span class="badge rounded-pill text-bg-light border px-3 py-2">
+
+                                {{ cat.nombre }}
+
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <h3 class="fw-bold mb-3">
+
+                        <i class="bi bi-compass text-success"></i>
+                        Sobre la experiencia
+
+                    </h3>
+
+                    <p class="text-secondary lh-lg">
+                        {{ experiencia.descripcion }}
+                    </p>
+
+                    <hr class="my-4">
+
+                    <!-- Caracteristicas -->
+
+                    <h5 class="fw-bold mb-4">
+                        Información de la actividad
+                    </h5>
+
+                    <div class="row g-3">
+
+                        <!-- Ubicacion -->
+
+                        <div class="col-md-6">
+
+                            <div class="bg-light rounded-3 p-3 h-100">
+
+                                <i class="bi bi-geo-alt-fill fs-3 text-success"></i>
+
+                                <p class="text-secondary small mb-1">
+                                    Ubicación
+                                </p>
+
+                                <h6 class="fw-bold mb-0">
+                                    {{ experiencia.ubicacion }}
+                                </h6>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Fecha -->
+
+                        <div class="col-md-6">
+
+                            <div class="bg-light rounded-3 p-3 h-100">
+
+                                <i class="bi bi-calendar-event fs-3 text-success"></i>
+
+                                <p class="text-secondary small mb-1">
+                                    Fecha de la actividad
+                                </p>
+
+                                <h6 class="fw-bold mb-0">
+                                    {{ experiencia.fecha|date:"d/m/Y" }}
+                                </h6>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Duracion -->
+
+                        <div class="col-md-6">
+
+                            <div class="bg-light rounded-3 p-3 h-100">
+
+                                <i class="bi bi-clock fs-3 text-success"></i>
+
+                                <p class="text-secondary small mb-1">
+                                    Duración
+                                </p>
+
+                                <h6 class="fw-bold mb-0">
+                                    {{ experiencia.duracion_horas }} horas
+                                </h6>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Capacidad -->
+
+                        <div class="col-md-6">
+
+                            <div class="bg-light rounded-3 p-3 h-100">
+
+                                <i class="bi bi-people-fill fs-3 text-success"></i>
+
+                                <p class="text-secondary small mb-1">
+                                    Capacidad máxima
+                                </p>
+
+                                <h6 class="fw-bold mb-0">
+                                    {{ experiencia.capacidad_maxima }} personas
+                                </h6>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
-      {% endif %}
 
-      {{ form.as_p }}
-      <button type="submit" class="btn btn-verde">Confirmar reserva</button>
-    </form>
-  {% else %}
-    <p>Esta experiencia no admite reservas actualmente (sin cupos o fecha pasada).</p>
-  {% endif %}
-{% else %}
-  <p><a href="{% url 'login' %}?next={{ request.path }}">Inicia sesión</a> para reservar esta experiencia.</p>
-{% endif %}
+        <!-- Tarjeta de reserva -->
+
+        <div class="col-lg-4">
+
+            <div class="card border-0 shadow rounded-4 overflow-hidden sticky-lg-top"
+                 style="top: 100px;">
+
+                <div class="text-white p-4"
+                     style="background-color: #173e34;">
+
+                    <small>Precio por persona</small>
+
+                    <h2 class="display-6 fw-bold mb-0"
+                        style="color: #e3ba75;">
+
+                        ${{ experiencia.precio_por_persona }}
+
+                    </h2>
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-3">
+                        Reserva tu experiencia
+                    </h4>
+
+                    <!-- Disponibilidad -->
+
+                    {% if experiencia.esta_disponible_para_reservar %}
+
+                        <div class="alert alert-success rounded-3">
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            <strong>
+                                {{ experiencia.cupos_disponibles }}
+                            </strong>
+
+                            cupos disponibles
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="alert alert-warning rounded-3">
+
+                            <i class="bi bi-exclamation-circle"></i>
+                            Experiencia no disponible para reservar.
+
+                        </div>
+
+                    {% endif %}
+
+                    <!-- Usuario autenticado -->
+
+                    {% if user.is_authenticated %}
+
+                        {% if experiencia.esta_disponible_para_reservar %}
+
+                            <form method="post"
+                                  action="{% url 'crear_reserva' experiencia.pk %}">
+
+                                {% csrf_token %}
+
+                                {% if form.non_field_errors %}
+
+                                    <div class="alert alert-danger">
+
+                                        {{ form.non_field_errors }}
+
+                                    </div>
+
+                                {% endif %}
+
+                                {{ form.as_p }}
+
+                                <div class="d-grid mt-4">
+
+                                    <button type="submit"
+                                            class="btn btn-verde btn-lg rounded-pill">
+
+                                        <i class="bi bi-calendar-check"></i>
+                                        Confirmar reserva
+
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        {% else %}
+
+                            <p class="text-secondary small">
+
+                                Esta experiencia no admite reservas
+                                actualmente por falta de cupos o porque
+                                su fecha ya transcurrió.
+
+                            </p>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        {% if experiencia.esta_disponible_para_reservar %}
+
+                            <div class="text-center py-3">
+
+                                <i class="bi bi-person-circle display-4 text-success"></i>
+
+                                <p class="text-secondary mt-3">
+
+                                    Inicia sesión para reservar
+                                    esta experiencia.
+
+                                </p>
+
+                                <a href="{% url 'login' %}?next={{ request.path|urlencode }}"
+                                   class="btn btn-verde rounded-pill w-100">
+
+                                    <i class="bi bi-box-arrow-in-right"></i>
+                                    Iniciar sesión
+
+                                </a>
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endif %}
+
+                    <hr>
+
+                    <div class="text-center text-secondary small">
+
+                        <i class="bi bi-shield-check text-success"></i>
+                        Gestiona tus reservas desde tu cuenta.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
 {% endblock %}

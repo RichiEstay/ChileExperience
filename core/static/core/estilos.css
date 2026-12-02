@@ -1,4 +1,6 @@
 
+/* Variables de colores */
+
 :root {
     --verde-oscuro: #173e34;
     --verde-bosque: #245443;
@@ -7,11 +9,15 @@
     --fondo: #f7f7f0;
 }
 
+
+/* Estilos generales */
+
 body {
     background-color: var(--fondo);
     color: #233b33;
     font-family: 'Segoe UI', sans-serif;
 }
+
 
 /* Barra superior */
 
@@ -22,30 +28,50 @@ body {
     letter-spacing: 1px;
 }
 
-/* Navegación */
+
+/* Navbar */
 
 .navbar-turismo {
-    background-color: var(--verde-bosque);
+    background-color: var(--verde-oscuro) !important;
     padding: 16px 0;
 }
 
-.navbar-brand {
+.navbar-turismo .navbar-brand {
+    color: white !important;
     font-size: 1.5rem;
     letter-spacing: -1px;
 }
 
-.marca-acento {
-    color: var(--arena);
+.navbar-turismo .marca-acento {
+    color: var(--arena) !important;
 }
 
-.navbar .nav-link {
-    color: rgba(255, 255, 255, 0.85);
+.navbar-turismo .nav-link {
+    color: white !important;
+    font-weight: 500;
     transition: color 0.3s;
 }
 
-.navbar .nav-link:hover {
-    color: var(--arena);
+.navbar-turismo .nav-link:hover,
+.navbar-turismo .nav-link:focus {
+    color: var(--arena) !important;
 }
+
+.navbar-turismo .btn-outline-secondary {
+    color: white;
+    border-color: white;
+}
+
+.navbar-turismo .btn-outline-secondary:hover {
+    background-color: var(--arena);
+    border-color: var(--arena);
+    color: var(--verde-oscuro);
+}
+
+.navbar-turismo .navbar-toggler {
+    border-color: white;
+}
+
 
 /* Botones personalizados */
 
@@ -73,12 +99,14 @@ body {
     color: white;
 }
 
-/* Menú lateral */
+
+/* Menu lateral */
 
 .menu-lateral {
     background-color: var(--verde-oscuro);
     color: white;
 }
+
 
 /* Dropdown */
 
@@ -96,6 +124,99 @@ body {
     background-color: var(--verde-claro);
     color: var(--verde-oscuro);
 }
+
+
+/* Encabezado del catalogo */
+
+.encabezado-catalogo {
+    background: linear-gradient(
+        120deg,
+        var(--verde-oscuro),
+        var(--verde-bosque),
+        #477d60
+    );
+    color: white;
+    padding: 60px 0;
+}
+
+.encabezado-catalogo h1,
+.encabezado-catalogo p,
+.encabezado-catalogo span {
+    color: white;
+}
+
+
+/* Tarjetas de experiencias */
+
+.tarjeta-experiencia {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: aparecer 0.5s ease;
+}
+
+.tarjeta-experiencia:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.tarjeta-experiencia .card-img-top {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    background-color: var(--verde-claro);
+}
+
+.tarjeta-experiencia .badge {
+    font-weight: 500;
+}
+
+
+/* Formularios */
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #477d60;
+    box-shadow: 0 0 0 3px rgba(71, 125, 96, 0.15);
+}
+
+.input-group-text {
+    background-color: var(--verde-claro);
+    color: var(--verde-oscuro);
+}
+
+
+/* Switch personalizado */
+
+.form-check-input:checked {
+    background-color: var(--verde-bosque);
+    border-color: var(--verde-bosque);
+}
+
+
+/* RF06 - Pronostico meteorologico */
+
+.pronostico-clima {
+    background-color: #edf5f8;
+    border: 1px solid #d5e5ed;
+    color: var(--verde-bosque);
+}
+
+.pronostico-clima h6 {
+    font-size: 14px;
+}
+
+.pronostico-clima h5 {
+    margin-bottom: 0;
+}
+
 
 /* Footer */
 
@@ -115,77 +236,10 @@ body {
     color: var(--arena);
 }
 
-/* Tarjetas de experiencias */
-
-.tarjeta-experiencia {
-    border: none;
-    border-radius: 18px;
-    overflow: hidden;
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.tarjeta-experiencia:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-}
-
-.tarjeta-experiencia img {
-    height: 230px;
-    object-fit: cover;
-}
-
-
-/* Encabezado del catalogo */
-
-.encabezado-catalogo {
-    background: linear-gradient(
-        120deg,
-        #173e34,
-        #245443,
-        #477d60
-    );
-}
-
-/* Formularios */
-
-.form-control,
-.form-select {
-    border-radius: 10px;
-    padding: 10px;
-}
-
-.form-control:focus,
-.form-select:focus {
-    border-color: #477d60;
-    box-shadow: 0 0 0 3px rgba(71, 125, 96, 0.15);
-}
-
-.input-group-text {
-    background-color: #e5eee8;
-    color: #173e34;
-}
-
-/* Switch personalizado */
-
-.form-check-input:checked {
-    background-color: #245443;
-    border-color: #245443;
-}
-
-/* Categorias de las tarjetas */
-
-.tarjeta-experiencia .badge {
-    font-weight: 500;
-}
 
 /* Animacion de entrada */
 
-.tarjeta-experiencia {
-    animation: aparecer 0.5s ease;
-}
-
 @keyframes aparecer {
-
     from {
         opacity: 0;
         translate: 0 15px;
@@ -195,29 +249,4 @@ body {
         opacity: 1;
         translate: 0 0;
     }
-
-}
-.encabezado-catalogo {
-    background: linear-gradient(
-        120deg,
-        #173e34,
-        #245443,
-        #477d60
-    );
-    color: white;
-    padding: 60px 0;
-}
-
-.encabezado-catalogo h1,
-.encabezado-catalogo p,
-.encabezado-catalogo span {
-    color: white;
-}
-
-.tarjeta-experiencia .card-img-top {
-    width: 100%;
-    height: 230px;
-    object-fit: cover;
-    background-color: #e5eee8;
-    border-radius: 16px 16px 0 0;
 }
