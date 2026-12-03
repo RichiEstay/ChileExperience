@@ -57,10 +57,10 @@
             "ubicacion": "Olmue, Region de Valparaiso.",
             "latitud": -32.96,
             "longitud": -71.12,
-            "imagen": "https://media.prod.tur.com/products/a82ac8fa-4042-4542-beb4-e6cb2c8631d1_desktop.webp",
+            "imagen_url": "https://media.prod.tur.com/products/a82ac8fa-4042-4542-beb4-e6cb2c8631d1_desktop.webp",
             "fecha": "2026-12-05",
-            "duracion": 240,
-            "precio_persona": 25000,
+            "duracion_horas": 240,
+            "precio_por_persona": 25000,
             "capacidad_maxima": 15,
             "publicada": true,
             "categorias": [
@@ -78,10 +78,10 @@
             "ubicacion": "Vicuna, Coquimbo",
             "latitud": -30.03,
             "longitud": -70.71,
-            "imagen": "https://www.gochile.cl/fotos/header/112827-elqui1.jpg",
+            "imagen_url": "https://www.gochile.cl/fotos/header/112827-elqui1.jpg",
             "fecha": "2026-11-30",
-            "duracion": 120,
-            "precio_persona": 25000,
+            "duracion_horas": 120,
+            "precio_por_persona": 25000,
             "capacidad_maxima": 8,
             "publicada": true,
             "categorias": [
@@ -99,10 +99,10 @@
             "ubicacion": "Valparaiso",
             "latitud": -33.04,
             "longitud": -71.63,
-            "imagen": "https://media.prod.tur.com/products/15ee33e4-7970-4f3d-9359-c83acea4b4c7_desktop.webp",
+            "imagen_url": "https://media.prod.tur.com/products/15ee33e4-7970-4f3d-9359-c83acea4b4c7_desktop.webp",
             "fecha": "2026-12-07",
-            "duracion": 120,
-            "precio_persona": 15000,
+            "duracion_horas": 120,
+            "precio_por_persona": 15000,
             "capacidad_maxima": 25,
             "publicada": true,
             "categorias": [
@@ -120,10 +120,10 @@
             "ubicacion": "Pucon, Araucania",
             "latitud": -39.27,
             "longitud": -71.97,
-            "imagen": "https://touragencyapp.com/wp-content/uploads/agencies/71/activity_XZqBo3CdUtmZ.webp",
+            "imagen_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRttbcKUcEPz-A7SQYYWqNoEWLpF8JDDKN6ZDNuo5lbTV3uqWp-Q0g5KCY&s=10",
             "fecha": "2026-10-12",
-            "duracion": 150,
-            "precio_persona": 30000,
+            "duracion_horas": 150,
+            "precio_por_persona": 30000,
             "capacidad_maxima": 10,
             "publicada": true,
             "categorias": [
@@ -142,10 +142,10 @@
             "ubicacion": "Torres del Paine, Magallanes",
             "latitud": -50.94,
             "longitud": -73.4,
-            "imagen": "https://www.gochile.cl/fotos/full/2582-trek-to-grey-1.jpg",
+            "imagen_url": "https://chilenativo.travel/content/uploads/2025/10/Laguna-Torre-web.jpg",
             "fecha": "2026-12-28",
-            "duracion": 480,
-            "precio_persona": 85000,
+            "duracion_horas": 480,
+            "precio_por_persona": 85000,
             "capacidad_maxima": 12,
             "publicada": true,
             "categorias": [
@@ -163,10 +163,10 @@
             "ubicacion": "Casablanca, Valparaiso",
             "latitud": -33.32,
             "longitud": -71.41,
-            "imagen": "https://static.wixstatic.com/media/03bf2d_b4952251b5744f2597e0e833358e2508~mv2.webp/v1/fill/w_1470,h_980,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/03bf2d_b4952251b5744f2597e0e833358e2508~mv2.webp",
+            "imagen_url": "https://static.wixstatic.com/media/03bf2d_b4952251b5744f2597e0e833358e2508~mv2.webp/v1/fill/w_1470,h_980,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/03bf2d_b4952251b5744f2597e0e833358e2508~mv2.webp",
             "fecha": "2026-12-12",
-            "duracion": 180,
-            "precio_persona": 45000,
+            "duracion_horas": 180,
+            "precio_por_persona": 45000,
             "capacidad_maxima": 20,
             "publicada": true,
             "categorias": [
@@ -175,4 +175,174 @@
             ]
         }
     }
+,
+{
+    "model": "core.categoria",
+    "pk": 2,
+    "fields": {
+        "nombre": "Aventura"
+    }
+},
+{
+    "model": "core.categoria",
+    "pk": 3,
+    "fields": {
+        "nombre": "Cultura"
+    }
+},
+{
+    "model": "core.categoria",
+    "pk": 4,
+    "fields": {
+        "nombre": "Patrimonio"
+    }
+},
+{
+    "model": "core.categoria",
+    "pk": 5,
+    "fields": {
+        "nombre": "Actividades Acuáticas"
+    }
+},
+{
+    "model": "core.categoria",
+    "pk": 6,
+    "fields": {
+        "nombre": "Astronomia"
+    }
+},
+{
+    "model": "core.categoria",
+    "pk": 9,
+    "fields": {
+        "nombre": "Gastronomia"
+    }
+},
+{
+    "model": "core.experiencia",
+    "pk": 1,
+    "fields": {
+        "nombre": "Trekking Parque Nacional La Campana",
+        "descripcion": "Excursión guiada por senderos naturales, con vistas panorámicas y reconocimiento de flora y fauna nativa.",
+        "ubicacion": "Olmué, Región de Valparaíso.",
+        "latitud": -32.96,
+        "longitud": -71.12,
+        "imagen_url": "https://images.openai.com/static-rsc-4/WG9I7G6meZ6aLZOSr3sKhVMHtSViu5DKo6avtpTHl5VDugbbkpOkUVAX-UFR8QlFuUmxFu8ZviLdBKY_Opt3ikdFIoRUWGaYFzRG_2cr7R75abRFJb_AtIwmBatHBIfP47SLRUisQu7pEETPpNcbgPW0ZDyYnCXAW",
+        "fecha": "2026-12-05",
+        "duracion_horas": 240,
+        "precio_por_persona": 25000,
+        "capacidad_maxima": 15,
+        "publicada": true,
+        "categorias": [
+            1,
+            2
+        ]
+    }
+},
+{
+    "model": "core.experiencia",
+    "pk": 2,
+    "fields": {
+        "nombre": "Valle del elqui",
+        "descripcion": "observación nocturna de planetas ,estrellas y constelaciones mediante guias y telescopios especializados",
+        "ubicacion": "vicuña, Coquimbo",
+        "latitud": -30.03,
+        "longitud": -70.71,
+        "imagen_url": "https://apubike.cl/tour-nocturno-valle-de-cochiguaz/",
+        "fecha": "2026-11-30",
+        "duracion_horas": 120,
+        "precio_por_persona": 25000,
+        "capacidad_maxima": 8,
+        "publicada": true,
+        "categorias": [
+            1,
+            6
+        ]
+    }
+},
+{
+    "model": "core.experiencia",
+    "pk": 3,
+    "fields": {
+        "nombre": "Tour patrimonial por Valparaíso",
+        "descripcion": "Recorrido por los cerros Alegre y Concepción, ascensores históricos, miradores y arte urbano.",
+        "ubicacion": "Valparaíso",
+        "latitud": -33.04,
+        "longitud": -71.63,
+        "imagen_url": "https://images.openai.com/static-rsc-4/mJ9NnmqMdzssVTWv3NPl_er_p2q7uFs1x_Y4egWG4yrezmAlFeWOlITIi9fO9zNtscrP8gtIEKDKcVPVM-lGXenIhvm1If2vfNY3-5Az2KBQ0wMnHztZCJPCwSjTCf9jyXZHJmLMh7n2xpTYCNAioeW7iKUA-RwNV",
+        "fecha": "2026-12-07",
+        "duracion_horas": 120,
+        "precio_por_persona": 15000,
+        "capacidad_maxima": 25,
+        "publicada": true,
+        "categorias": [
+            3,
+            4
+        ]
+    }
+},
+{
+    "model": "core.experiencia",
+    "pk": 4,
+    "fields": {
+        "nombre": "Kayak en Lago Villarrica",
+        "descripcion": "Navegación guiada en kayak por el lago Villarrica, con vistas al volcán y paisajes naturales.",
+        "ubicacion": "Pucón, Araucanía",
+        "latitud": -39.27,
+        "longitud": -71.97,
+        "imagen_url": "https://images.openai.com/static-rsc-4/_km-0pDZLq0p4_bKzPkBmm8uSUTzLwQwAe4jIPrJt9La4jd0fz2RN4-zB0rG4AjLiQ9sVm0TU16EcZA_4Eq_7ZgbwxBCuTa5xuOolFLY9_sPvQoExvTkAKPSge-Ut2QhMqVjO1lNb3l5r407iB_NvaWmd14UmMNrf",
+        "fecha": "2026-10-12",
+        "duracion_horas": 150,
+        "precio_por_persona": 30000,
+        "capacidad_maxima": 10,
+        "publicada": true,
+        "categorias": [
+            1,
+            2,
+            5
+        ]
+    }
+},
+{
+    "model": "core.experiencia",
+    "pk": 5,
+    "fields": {
+        "nombre": "Trekking Torres del Paine",
+        "descripcion": "Excursión guiada por la Patagonia chilena, recorriendo montañas, lagos y paisajes naturales.",
+        "ubicacion": "Torres del Paine, Magallanes",
+        "latitud": -50.94,
+        "longitud": -73.4,
+        "imagen_url": "https://images.openai.com/static-rsc-4/tET-iCNe82gDK81F8se2MrLjrxC-flS9OxQCyKVIyeTEuUgp3C6fCX-Ax-VWNtBzcMyI98WAO-jBTcuQ4BwnEHOpn8NvuhAQbyON3Xwj42k2HK3MU1AB6ug1dQe0Uzx6T0_STvRihM8A8nfPwSWrwexZyIxEZikaf",
+        "fecha": "2026-12-28",
+        "duracion_horas": 480,
+        "precio_por_persona": 85000,
+        "capacidad_maxima": 12,
+        "publicada": true,
+        "categorias": [
+            1,
+            2
+        ]
+    }
+},
+{
+    "model": "core.experiencia",
+    "pk": 6,
+    "fields": {
+        "nombre": "Tour gastronómico Valle de Casablanca",
+        "descripcion": "Recorrido por productores locales y degustación de productos típicos de la zona.",
+        "ubicacion": "Casablanca, Valparaíso",
+        "latitud": -33.32,
+        "longitud": -71.41,
+        "imagen_url": "https://images.openai.com/static-rsc-4/fw_wPfiz_EixQ8C_Lj1nCvKnnzueJZxtX6LSrBxjppX99YoCf8sFgvSew9bDZ0CB3gYGlztNuxSiUeud6cTckAfPVI49jY-z_qarGO348nmTg6uIwpk9oQAG7aCsGuuYPXZmsnbd1Xi00k6HU7NNPgkImm9D2eqzi",
+        "fecha": "2026-12-12",
+        "duracion_horas": 180,
+        "precio_por_persona": 45000,
+        "capacidad_maxima": 20,
+        "publicada": true,
+        "categorias": [
+            3,
+            9
+        ]
+    }
+}
 ]
